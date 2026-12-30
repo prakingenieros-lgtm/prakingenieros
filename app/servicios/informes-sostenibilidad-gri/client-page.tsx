@@ -236,7 +236,7 @@ const InformesSostenibilidadGRI = () => {
   return (
     <div className="min-h-screen">
       <Header />
-      <main>
+      <main className="prak-service-main">
         {/* HERO */}
         <section className="pt-28 pb-16 bg-gradient-to-b from-prak-light to-white">
           <div className="bg-gradient-hero py-16 md:py-24">

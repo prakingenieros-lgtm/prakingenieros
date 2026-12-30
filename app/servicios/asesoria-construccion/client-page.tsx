@@ -98,7 +98,7 @@ const AsesoriaConstruccion = () => {
   return (
     <div className="min-h-screen">
       <Header />
-      <main>
+      <main className="prak-service-main">
         <section className="pt-32 pb-20 bg-gradient-to-b from-prak-light to-white">
           <div className="bg-gradient-hero py-20">
             <div className="container mx-auto px-4">
