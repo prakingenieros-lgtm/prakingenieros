@@ -1,56 +1,5 @@
 "use client";
-
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
-import { Button } from "@/app/components/ui/button";
-
-const BackToTop = () => {
-    const [isVisible, setIsVisible] = useState(false);
-
-    // Show button when page is scrolled down
-    useEffect(() => {
-        const toggleVisibility = () => {
-            if (window.pageYOffset > 300) {
-                setIsVisible(true);
-            } else {
-                setIsVisible(false);
-            }
-        };
-
-        window.addEventListener("scroll", toggleVisibility);
-        return () => window.removeEventListener("scroll", toggleVisibility);
-    }, []);
-
-    const scrollToTop = () => {
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-    };
-
-    return (
-        <AnimatePresence>
-            {isVisible && (
-                <motion.div
-                    className="fixed bottom-24 right-8 z-50"
-                    initial={{ opacity: 0, scale: 0.8, y: 20 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.8, y: 20 }}
-                    transition={{ duration: 0.3, ease: "easeOut" }}
-                >
-                    <Button
-                        onClick={scrollToTop}
-                        size="icon"
-                        className="bg-gradient-to-r from-prak-yellow to-prak-teal hover:from-prak-yellow/90 hover:to-prak-teal/90 text-white shadow-elegant hover:shadow-premium transition-all duration-300 hover:scale-110 w-12 h-12 rounded-full"
-                        aria-label="Volver arriba"
-                    >
-                        <ArrowUp className="h-5 w-5" />
-                    </Button>
-                </motion.div>
-            )}
-        </AnimatePresence>
-    );
-};
-
-export default BackToTop;
+export default function BackToTop(){const [visible,setVisible]=useState(false);useEffect(()=>{const onScroll=()=>setVisible(window.scrollY>420);onScroll();window.addEventListener("scroll",onScroll,{passive:true});return()=>window.removeEventListener("scroll",onScroll)},[]);return <AnimatePresence>{visible&&<motion.button aria-label="Volver arriba" onClick={()=>window.scrollTo({top:0,behavior:"smooth"})} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:12}} className="fixed bottom-7 right-7 z-40 flex h-11 w-11 items-center justify-center border border-[#d5bd7c] bg-[#243c32] text-[#e7d49a] shadow-xl transition hover:bg-[#c6a85c] hover:text-[#243c32]"><ArrowUp size={18}/></motion.button>}</AnimatePresence>}

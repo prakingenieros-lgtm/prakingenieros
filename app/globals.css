@@ -111,3 +111,22 @@ All colors MUST be HSL.
     @apply bg-background text-foreground;
   }
 }
+
+/* PRAK — visual system for the redesigned home */
+html { scroll-behavior: smooth; }
+body { background: #f4f2eb; }
+.eyebrow { display:flex; align-items:center; gap:12px; color:#9a824b; font-size:10px; font-weight:700; letter-spacing:.25em; text-transform:uppercase; }
+.eyebrow span { display:inline-block; width:34px; height:1px; background:#b69a58; }
+.eyebrow-light { color:#d8c17e; }
+.section-heading { max-width: 760px; font-family: Georgia, 'Times New Roman', serif; font-size:clamp(2.6rem,5.2vw,4.7rem); font-weight:400; line-height:1.04; letter-spacing:-.045em; }
+.section-heading em { color:#a68d4f; font-weight:400; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+
+/* Contact section keeps its existing form workflow, with the approved palette. */
+#contacto { background: #20392f !important; color: #f5f2e9; }
+#contacto .bg-gradient-premium { background: #c6aa63 !important; color: #243c32 !important; }
+#contacto .text-prak-yellow { color: #ddc57e !important; }
+#contacto .bg-prak-yellow\/10 { background: rgba(214,189,123,.13) !important; }
+#contacto input, #contacto textarea, #contacto button[role="combobox"] { border-color: rgba(235,229,211,.28); }
+section[id], footer[id] { scroll-margin-top: 82px; }
+@media (max-width: 640px) { .section-heading { font-size: clamp(2.45rem, 12vw, 3.5rem); } }

@@ -1,303 +1,57 @@
 "use client";
 
-import { Button } from "@/app/components/ui/button";
-import {
-  Menu,
-  X,
-  ChevronDown,
-  Building,
-  Leaf,
-  FileCheck
-} from "lucide-react";
-
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
 import { usePathname } from "next/navigation";
 
-const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isServicesDropdownOpen, setIsServicesDropdownOpen] = useState(false);
+const services = [
+  ["Gestión de RCD y PIN ambiental", "/servicios/plan-gestion-rcd"],
+  ["PIN Ambiental", "/servicios/pin-ambiental"],
+  ["Asesoría al sector construcción", "/servicios/asesoria-construccion"],
+  ["Consultoría ambiental", "/servicios/consultoria-ambiental"],
+  ["Certificación EDGE", "/servicios/certificacion-edge"],
+  ["Informes de sostenibilidad GRI", "/servicios/informes-sostenibilidad-gri"],
+] as const;
 
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
+export default function Header() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const pathname = usePathname();
-
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
-        setIsServicesDropdownOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
+  useEffect(() => { setMobileOpen(false); setServicesOpen(false); }, [pathname]);
 
-  const serviceSections = [
-    {
-      url: "/servicios/plan-gestion-rcd",
-      title: "Plan de Gestión RCD",
-      icon: <FileCheck className="h-4 w-4" />,
-      description: "Evita multas y cumple normativa ambiental"
-    },
-
-    {
-      url: "/servicios/pin-ambiental",
-      title: "PIN Ambiental",
-      icon: <FileCheck className="h-4 w-4" />,
-      description: "Apertura, seguimiento y cierre ante la SDA"
-    },
-    
-    {
-      url: "/servicios/asesoria-construccion",
-      title: "Asesoría Sector Construcción",
-      icon: <Building className="h-4 w-4" />,
-      description: "Gestión de RCDs y cumplimiento"
-    },
-
-    {
-      url: "/servicios/consultoria-ambiental",
-      title: "Consultoría Ambiental",
-      icon: <Leaf className="h-4 w-4" />,
-      description: "Certificaciones y sostenibilidad"
-    }
-  ];
-
-  return (
-    <header className="fixed top-0 w-full bg-white/95 backdrop-blur-xl border-b border-prak-gray/30 z-50 shadow-soft">
-
-      <div className="container mx-auto px-4 py-2">
-
-        <div className="flex items-center justify-between">
-
-          {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
-            <img
-              src="/logomain.png"
-              alt="PRAK Ingenieros"
-              className="h-10 w-auto hover:scale-105 transition-transform duration-300"
-            />
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-6">
-
-            <Link
-              href="/"
-              className="text-prak-dark hover:text-prak-teal transition-all duration-300 font-semibold text-sm md:text-base hover:scale-105"
-            >
-              Inicio
-            </Link>
-
-            {/* Services Dropdown */}
-            <div className="relative" ref={dropdownRef}>
-
-              <button
-                onClick={() =>
-                  setIsServicesDropdownOpen(!isServicesDropdownOpen)
-                }
-                className="text-prak-dark hover:text-prak-teal transition-all duration-300 font-semibold text-sm md:text-base hover:scale-105 flex items-center gap-1.5"
-              >
-                Servicios
-
-                <ChevronDown
-                  className={`h-4 w-4 transition-transform duration-300 ${
-                    isServicesDropdownOpen ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-
-              <AnimatePresence>
-                {isServicesDropdownOpen && (
-                  <motion.div
-                    className="absolute top-full left-1/2 transform -translate-x-1/2 mt-2 w-72 bg-white/95 backdrop-blur-sm border border-prak-gray/20 rounded-2xl shadow-elegant z-50"
-                    initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                    transition={{ duration: 0.2, ease: "easeOut" }}
-                  >
-                    <div className="p-2">
-
-                      {serviceSections.map((service, index) => (
-
-                        <Link
-                          key={service.url}
-                          href={service.url}
-                          onClick={() => {
-                            setIsMenuOpen(false);
-                            setIsServicesDropdownOpen(false);
-                          }}
-                        >
-                          <motion.div
-                            className={`w-full text-left p-3 rounded-xl transition-all duration-200 hover:bg-prak-light/50 group cursor-pointer ${
-                              pathname === service.url
-                                ? "bg-prak-light/70"
-                                : ""
-                            }`}
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{
-                              duration: 0.2,
-                              delay: index * 0.1
-                            }}
-                            whileHover={{ scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                          >
-                            <div className="flex items-start gap-3">
-
-                              <div
-                                className={`p-2 rounded-lg transition-colors duration-200 ${
-                                  pathname === service.url
-                                    ? "bg-prak-yellow/30 text-prak-dark"
-                                    : "bg-prak-light text-prak-gray-dark group-hover:bg-prak-yellow/20"
-                                }`}
-                              >
-                                {service.icon}
-                              </div>
-
-                              <div className="flex-1">
-
-                                <h4
-                                  className={`font-semibold mb-1 text-sm ${
-                                    pathname === service.url
-                                      ? "text-prak-teal"
-                                      : "text-prak-dark"
-                                  }`}
-                                >
-                                  {service.title}
-                                </h4>
-
-                                <p className="text-xs text-prak-gray-dark/70">
-                                  {service.description}
-                                </p>
-
-                              </div>
-                            </div>
-                          </motion.div>
-                        </Link>
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            <Link
-              href="/#proyectos"
-              className="text-prak-dark hover:text-prak-teal transition-all duration-300 font-semibold text-sm md:text-base hover:scale-105"
-            >
-              Proyectos
-            </Link>
-
-            <Link href="/contacto">
-
-              <Button
-                className={`bg-gradient-premium hover:shadow-premium text-prak-dark font-bold px-6 py-2 text-sm md:text-base hover:scale-105 transition-all duration-300 ${
-                  pathname === "/contacto"
-                    ? "ring-2 ring-prak-teal"
-                    : ""
-                }`}
-              >
-                Contacto
-              </Button>
-
-            </Link>
-          </nav>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            {isMenuOpen
-              ? <X className="h-6 w-6" />
-              : <Menu className="h-6 w-6" />
-            }
-          </button>
+  const homeLink = (hash: string) => pathname === "/" ? hash : `/${hash}`;
+  return <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled || pathname !== "/" ? "bg-[#f5f3ec]/95 text-[#203b32] shadow-[0_8px_30px_rgba(18,35,27,.08)] backdrop-blur-xl" : "bg-gradient-to-b from-[#14251f]/55 to-transparent text-white"}`}>
+    <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 md:px-8">
+      <Link href="/" aria-label="PRAK Ingenieros, inicio" className="shrink-0"><img src="/logomain.png" alt="PRAK Ingenieros" className={`w-auto transition-all duration-300 ${scrolled || pathname !== "/" ? "h-10" : "h-11 brightness-0 invert"}`} /></Link>
+      <nav className="hidden items-center gap-8 lg:flex">
+        <Link className="nav-link" href="/">Inicio</Link>
+        <div className="relative" onMouseEnter={() => setServicesOpen(true)} onMouseLeave={() => setServicesOpen(false)}>
+          <button className="nav-link flex items-center gap-1.5" onClick={() => setServicesOpen(v => !v)} aria-expanded={servicesOpen}>Servicios <ChevronDown size={15} className={`transition-transform ${servicesOpen ? "rotate-180" : ""}`} /></button>
+          <AnimatePresence>{servicesOpen && <motion.div initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} exit={{opacity:0,y:8}} transition={{duration:.18}} className="absolute left-1/2 top-full mt-4 w-[330px] -translate-x-1/2 rounded-sm border border-[#d9d5c8] bg-[#f7f5ef] p-3 text-[#203b32] shadow-2xl">
+            {services.map(([label, href]) => <Link key={href} href={href} className="group flex items-center justify-between px-4 py-3 text-sm hover:bg-[#eae7dc]"><span>{label}</span><ArrowUpRight size={15} className="opacity-0 transition group-hover:opacity-100" /></Link>)}
+          </motion.div>}</AnimatePresence>
         </div>
-
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <nav className="md:hidden mt-2 pb-3 border-t border-prak-gray/30 pt-3 bg-white/95 backdrop-blur-xl rounded-b-2xl">
-
-            <div className="flex flex-col space-y-3">
-
-              <Link
-                href="/"
-                className="text-left text-prak-dark hover:text-prak-teal transition-all duration-300 font-semibold text-sm"
-              >
-                Inicio
-              </Link>
-
-              <div className="space-y-2">
-
-                <button
-                  onClick={() =>
-                    setIsServicesDropdownOpen(!isServicesDropdownOpen)
-                  }
-                  className="text-left text-prak-dark hover:text-prak-teal transition-all duration-300 font-semibold flex items-center justify-between w-full text-sm"
-                >
-                  Servicios
-
-                  <ChevronDown
-                    className={`h-4 w-4 transition-transform duration-300 ${
-                      isServicesDropdownOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-
-                <AnimatePresence>
-                  {isServicesDropdownOpen && (
-                    <motion.div className="ml-3 space-y-2">
-
-                      {serviceSections.map((service, index) => (
-
-                        <Link
-                          key={service.url}
-                          href={service.url}
-                          onClick={() => {
-                            setIsMenuOpen(false);
-                            setIsServicesDropdownOpen(false);
-                          }}
-                        >
-                          <motion.div
-                            className="flex items-center gap-3 text-sm cursor-pointer"
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{
-                              duration: 0.2,
-                              delay: index * 0.1
-                            }}
-                          >
-                            {service.icon}
-                            {service.title}
-                          </motion.div>
-                        </Link>
-                      ))}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              <Link href="/contacto">
-                <Button>
-                  Contacto
-                </Button>
-              </Link>
-
-            </div>
-          </nav>
-        )}
-      </div>
-    </header>
-  );
-};
-
-export default Header;
+        <Link className="nav-link" href={homeLink("#nosotros")}>Nosotros</Link>
+        <Link className="nav-link" href={homeLink("#proyectos")}>Proyectos</Link>
+        <Link className="nav-link" href={homeLink("#contacto")}>Contacto</Link>
+        <Link href="/contacto" className="border border-current px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[.18em] transition hover:bg-[#c6a85c] hover:border-[#c6a85c] hover:text-[#203b32]">Hablemos</Link>
+      </nav>
+      <button className="p-2 lg:hidden" aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={mobileOpen} onClick={() => setMobileOpen(v => !v)}>{mobileOpen ? <X /> : <Menu />}</button>
+    </div>
+    <AnimatePresence>{mobileOpen && <motion.nav initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}} className="overflow-hidden border-t border-current/10 bg-[#f5f3ec] px-6 pb-6 pt-3 text-[#203b32] lg:hidden">
+      <Link href="/" className="mobile-link">Inicio</Link><button onClick={() => setServicesOpen(v => !v)} className="mobile-link flex w-full items-center justify-between">Servicios <ChevronDown size={16}/></button>
+      {servicesOpen && <div className="ml-4 border-l border-[#c6a85c] pl-4">{services.map(([label,href]) => <Link key={href} href={href} className="block py-2 text-sm text-[#52645a]">{label}</Link>)}</div>}
+      <Link href="/#nosotros" className="mobile-link">Nosotros</Link><Link href="/#proyectos" className="mobile-link">Proyectos</Link><Link href="/contacto" className="mobile-link">Contacto</Link>
+    </motion.nav>}</AnimatePresence>
+    <style jsx>{`.nav-link{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;transition:opacity .2s}.nav-link:hover{opacity:.7}.mobile-link{display:block;padding:12px 0;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}`}</style>
+  </header>;
+}
